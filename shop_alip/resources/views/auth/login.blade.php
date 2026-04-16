@@ -39,7 +39,7 @@
 
                     <div class="field">
                         <label for="email">Email</label>
-                        <input id="email" type="email" name="email" value="{{ old('email') }}" placeholder="admin@shopalip.test" required autofocus>
+                        <input id="email" type="email" name="email" value="{{ old('email') }}" placeholder="Email" required autofocus>
                     </div>
 
                     <div class="field">

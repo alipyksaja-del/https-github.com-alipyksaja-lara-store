@@ -9,15 +9,29 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use Illuminate\Http\Request;
 
 class ShopController extends Controller
 {
-    public function catalog(): View
-    {
-        return view('user.shop.catalog', [
-            'products' => Product::where('is_active', true)->latest()->get(),
-        ]);
-    }
+    public function catalog(Request $request): View
+{
+    $search = $request->query('search');
+
+    $products = Product::where('is_active', true)
+        ->when($search, function ($query, $search) {
+            $query->where(function ($subQuery) use ($search) {
+                $subQuery->where('name', 'like', '%' . $search . '%')
+                    ->orWhere('description', 'like', '%' . $search . '%');
+            });
+        })
+        ->latest()
+        ->get();
+
+    return view('user.shop.catalog', [
+        'products' => $products,
+        'search' => $search,
+    ]);
+}
 
     public function cart(): View
     {
