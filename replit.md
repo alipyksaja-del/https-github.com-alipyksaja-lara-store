@@ -4,7 +4,7 @@
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
-An uploaded Laravel project is available in `shop_alip`. It is a role-based login application for Shop Alip with `admin`, `kasir`, and `user` dashboards, backed by a local MySQL-compatible MariaDB service.
+An uploaded Laravel project is available in `shop_alip`. It is a role-based shop application for Shop Alip with `admin`, `kasir`, and `user` dashboards, backed by a local MySQL-compatible MariaDB service.
 
 ## Stack
 
@@ -19,6 +19,7 @@ An uploaded Laravel project is available in `shop_alip`. It is a role-based logi
 - **Build**: esbuild (CJS bundle)
 - **Laravel app**: Laravel 12 in `shop_alip`
 - **Laravel database**: MySQL-compatible MariaDB on `127.0.0.1:3307`
+- **Laravel modules**: role login, product catalog, cart, checkout/payment, receipt printing, cashier order processing, admin CRUD products/users
 
 ## Key Commands
 
@@ -28,5 +29,6 @@ An uploaded Laravel project is available in `shop_alip`. It is a role-based logi
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 - `bash shop_alip/scripts/start-laravel.sh` — start MariaDB, migrate/seed, and serve the Laravel app
+- `cd shop_alip && php artisan migrate && php artisan db:seed` — apply Laravel schema and demo data on a local machine after configuring MySQL
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.

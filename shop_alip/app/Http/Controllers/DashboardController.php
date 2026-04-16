@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Order;
+use App\Models\Product;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -19,11 +22,15 @@ class DashboardController extends Controller
             'subtitle' => 'Kelola pengguna, laporan penjualan, produk, dan pengaturan toko.',
             'role' => 'admin',
             'stats' => [
-                ['label' => 'Total Produk', 'value' => '128'],
-                ['label' => 'Transaksi Hari Ini', 'value' => '36'],
-                ['label' => 'Kasir Aktif', 'value' => '4'],
+                ['label' => 'Total Produk', 'value' => Product::count()],
+                ['label' => 'Total User', 'value' => User::count()],
+                ['label' => 'Total Pesanan', 'value' => Order::count()],
             ],
-            'actions' => ['Kelola data produk', 'Lihat laporan transaksi', 'Atur akun kasir dan user'],
+            'actions' => [
+                ['label' => 'CRUD Produk', 'url' => route('admin.products.index')],
+                ['label' => 'CRUD User', 'url' => route('admin.users.index')],
+                ['label' => 'Pantau dashboard', 'url' => route('admin.dashboard')],
+            ],
         ]);
     }
 
@@ -34,11 +41,15 @@ class DashboardController extends Controller
             'subtitle' => 'Proses transaksi penjualan dan pantau pembayaran pelanggan.',
             'role' => 'kasir',
             'stats' => [
-                ['label' => 'Transaksi Saya', 'value' => '18'],
-                ['label' => 'Pendapatan Shift', 'value' => 'Rp 2.450.000'],
-                ['label' => 'Produk Terjual', 'value' => '74'],
+                ['label' => 'Menunggu Diproses', 'value' => Order::where('status', 'menunggu_kasir')->count()],
+                ['label' => 'Sedang Diproses', 'value' => Order::where('status', 'diproses')->count()],
+                ['label' => 'Selesai', 'value' => Order::where('status', 'selesai')->count()],
             ],
-            'actions' => ['Buat transaksi baru', 'Cetak struk pembayaran', 'Cek riwayat penjualan'],
+            'actions' => [
+                ['label' => 'Proses pesanan user', 'url' => route('kasir.orders.index')],
+                ['label' => 'Pesanan selesai', 'url' => route('kasir.orders.index', ['status' => 'selesai'])],
+                ['label' => 'Pesanan dibatalkan', 'url' => route('kasir.orders.index', ['status' => 'dibatalkan'])],
+            ],
         ]);
     }
 
@@ -49,11 +60,15 @@ class DashboardController extends Controller
             'subtitle' => 'Lihat informasi akun, status pesanan, dan riwayat pembelian.',
             'role' => 'user',
             'stats' => [
-                ['label' => 'Pesanan Aktif', 'value' => '2'],
-                ['label' => 'Riwayat Belanja', 'value' => '11'],
-                ['label' => 'Poin Member', 'value' => '320'],
+                ['label' => 'Produk Tersedia', 'value' => Product::where('is_active', true)->count()],
+                ['label' => 'Keranjang', 'value' => array_sum(array_column(session('cart', []), 'quantity'))],
+                ['label' => 'Pesanan Saya', 'value' => Order::where('user_id', auth()->id())->count()],
             ],
-            'actions' => ['Lihat pesanan saya', 'Perbarui profil', 'Cek riwayat pembayaran'],
+            'actions' => [
+                ['label' => 'Lihat katalog produk', 'url' => route('user.catalog')],
+                ['label' => 'Buka keranjang', 'url' => route('user.cart')],
+                ['label' => 'Riwayat pesanan & struk', 'url' => route('user.orders')],
+            ],
         ]);
     }
 }

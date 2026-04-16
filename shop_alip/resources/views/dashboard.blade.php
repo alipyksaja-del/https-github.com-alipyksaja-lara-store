@@ -43,7 +43,7 @@
                 <span class="eyebrow">Menu utama</span>
                 <div class="actions">
                     @foreach ($actions as $action)
-                        <article class="action">{{ $action }}</article>
+                        <a class="action" href="{{ $action['url'] }}">{{ $action['label'] }}</a>
                     @endforeach
                 </div>
             </section>

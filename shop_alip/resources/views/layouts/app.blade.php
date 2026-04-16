@@ -124,12 +124,11 @@
             font-size: 0.92rem;
         }
 
-        input, select {
+        input, select, textarea {
             width: 100%;
             border: 1px solid #d6deeb;
             background: #ffffff;
             border-radius: 16px;
-            min-height: 52px;
             padding: 0 1rem;
             color: #172033;
             font: inherit;
@@ -137,7 +136,17 @@
             transition: 0.2s ease;
         }
 
-        input:focus, select:focus {
+        input, select {
+            min-height: 52px;
+        }
+
+        textarea {
+            min-height: 120px;
+            padding-top: 1rem;
+            resize: vertical;
+        }
+
+        input:focus, select:focus, textarea:focus {
             border-color: #285bd6;
             box-shadow: 0 0 0 4px rgba(40, 91, 214, 0.12);
         }
@@ -281,6 +290,13 @@
             display: flex;
             align-items: flex-end;
             font-weight: 850;
+            text-decoration: none;
+            transition: 0.18s ease;
+        }
+
+        .action:hover, .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 38px rgba(42, 61, 102, 0.14);
         }
 
         .nav-actions {
@@ -291,6 +307,142 @@
 
         form {
             margin: 0;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .product-card {
+            border: 1px solid #e6ecf5;
+            background: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: 0.18s ease;
+        }
+
+        .product-image {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+            background: #e9eef8;
+        }
+
+        .product-body {
+            padding: 1rem;
+        }
+
+        .price {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: #285bd6;
+            letter-spacing: -0.04em;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e6ecf5;
+            border-radius: 22px;
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            border-bottom: 1px solid #edf1f7;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #64708a;
+            background: #f8fafc;
+        }
+
+        tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .inline-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            padding: 0.4rem 0.7rem;
+            background: #edf2ff;
+            color: #285bd6;
+            font-weight: 850;
+            font-size: 0.78rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .receipt {
+            max-width: 460px;
+            margin: 2rem auto;
+            background: white;
+            color: #111827;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 55px rgba(42, 61, 102, 0.16);
+        }
+
+        .receipt-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.45rem 0;
+            border-bottom: 1px dashed #d1d5db;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .receipt {
+                box-shadow: none;
+                margin: 0;
+                max-width: none;
+            }
         }
 
         @media (max-width: 800px) {
@@ -307,7 +459,7 @@
                 align-items: stretch;
             }
 
-            .stats, .actions {
+            .stats, .actions, .grid, .form-grid {
                 grid-template-columns: 1fr;
             }
         }
